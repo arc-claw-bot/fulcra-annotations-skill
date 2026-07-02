@@ -1,6 +1,7 @@
 ---
 name: fulcra-annotations
 description: Create, list, update, and record Fulcra annotations through the Fulcra Life API. Use when a user asks to log an annotation, create an annotation button/definition, record a moment/boolean/numeric/scale annotation, inspect annotation IDs/source IDs, or build agent workflows that write Fulcra annotation events.
+metadata: {"openclaw":{"requires":{"bins":["python3","uv"]},"permissions":["shell:uv-tool-run-fulcra-api","network:https://api.fulcradynamics.com","env:FULCRA_ACCESS_TOKEN","env:FULCRA_HOME","env:FULCRA_AGENT_SOURCE"]}}
 ---
 
 # Fulcra Annotations
@@ -37,6 +38,8 @@ When a user is new to Fulcra annotations, optimize for a quick useful loop: choo
 ## Safety Rules
 
 - Never print access tokens, refresh tokens, raw private Fulcra records, credential files, or direct capability URLs in chat.
+- Authenticated API calls are pinned to `https://api.fulcradynamics.com`; do not redirect Fulcra bearer tokens to custom API hosts.
+- `FULCRA_CLI_COMMAND` is restricted to the standard Fulcra CLI invocation (`uv tool run fulcra-api`, `fulcra-api`, or a trusted absolute path ending in `fulcra-api`).
 - Device auth URLs and user codes are allowed only when the intended user needs to approve Fulcra access from another device; send them only through the active trusted user channel.
 - Ask before deleting or updating an existing annotation definition.
 - For public demos, use synthetic annotation names/values unless the user explicitly approves real data.
