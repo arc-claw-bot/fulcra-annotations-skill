@@ -246,6 +246,7 @@ Example: on 2026-05-16 in Eastern Time, "yesterday at 10am" means `2026-05-15T10
 
 - `record` returns `recorded_at` and `verified_matches`.
 - `verified_matches >= 1` means the script found the written record in Fulcra after ingest.
+- `uv tool run fulcra-api data-updates <window>` can show that annotation-related data types were processed in a time range, but it is not record-level write verification. Do not use update counts as proof that a specific annotation record was created, changed, or deleted.
 - For historical writes, use `recent --hours` with a window large enough to include the target time if a second verification is needed.
 - When inspecting readback, use only minimal fields needed for confirmation: annotation name/id, `recorded_at`, value if relevant, and note if relevant.
 
@@ -258,6 +259,9 @@ Core REST endpoints:
 - `PUT /user/v1alpha1/annotation/{annotation_id}` updates a definition.
 - `DELETE /user/v1alpha1/annotation/{annotation_id}` deletes a definition.
 - `POST /ingest/v1/record` records annotation events.
+- `POST /ingest/v1/record/batch` records batches of annotation events.
 - Readback uses `/data/v1alpha1/event/MomentAnnotation` for moment/duration and `/data/v1alpha1/metric/{BooleanAnnotation|NumericAnnotation|ScaleAnnotation}` for metric annotation values.
+
+For bulk or backfill pipelines, `data-updates` is a coarse freshness diagnostic after ingest. It supplements the local ledger and record readback; it does not replace either.
 
 For schema details or upstream gaps, read `references/api-notes.md`.
